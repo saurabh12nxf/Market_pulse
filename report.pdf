@@ -1,0 +1,125 @@
+# Exploring the Relationship Between Market Sentiment and Trader Performance
+
+## Introduction
+
+The goal of this analysis was to understand whether market sentiment has any impact on trader performance. For this, I used two datasets:
+
+1. Bitcoin Fear & Greed Index dataset, which represents overall market sentiment.
+2. Hyperliquid historical trading dataset, which contains information about individual trades, profits, trade sizes, and trading directions.
+
+My objective was to combine both datasets and explore how traders behave under different market conditions such as Fear, Extreme Fear, Neutral, Greed, and Extreme Greed.
+
+
+
+## Data Preparation
+
+I started by loading both datasets into Python using Pandas.
+
+The Fear & Greed dataset contained daily sentiment values and classifications, while the trader dataset contained over 211,000 trade records from 2024.
+
+To connect both datasets, I extracted the date from the trade timestamp and merged it with the corresponding sentiment for that day.
+
+Before starting the analysis, I checked for missing values, data types, and basic statistics to ensure the data was clean and suitable for analysis.
+
+
+
+## Analysis and Findings
+
+### 1. Trading Activity Across Different Sentiments
+
+The first thing I wanted to understand was when traders were most active.
+
+After counting the number of trades under each sentiment category, I found that Fear periods had the highest trading activity, followed by Greed and Extreme Greed.
+
+This suggests that traders do not necessarily avoid fearful markets. In fact, many traders appear to participate actively during periods of uncertainty.
+
+
+
+### 2. Average Profit by Sentiment
+
+Next, I analyzed the average profit (Closed PnL) generated under different market sentiments.
+
+The results showed that Extreme Greed produced the highest average profit per trade.
+
+Interestingly, Fear performed better than normal Greed periods, which was not what I initially expected.
+
+This may indicate that some traders are able to take advantage of market corrections and opportunities that appear during fearful conditions.
+
+
+
+### 3. Total Profit Generated
+
+I also calculated the total profit generated under each sentiment category.
+
+Fear generated the highest cumulative profit among all sentiment groups.
+
+This happened because Fear periods contained both a large number of trades and relatively strong average profitability.
+
+This finding suggests that a significant amount of profitable trading activity occurs when the market is fearful.
+
+
+
+### 4. Win Rate Analysis
+
+To understand how often traders made profitable trades, I created a win-rate metric.
+
+A trade was considered a win if its Closed PnL was greater than zero.
+
+The analysis showed that Extreme Greed had the highest win rate among all sentiment categories.
+
+This indicates that traders were more likely to finish trades profitably when market sentiment was extremely optimistic.
+
+
+
+### 5. BUY vs SELL Performance
+
+I was also interested in understanding whether BUY and SELL trades behaved differently under different market conditions.
+
+The analysis revealed an interesting pattern:
+
+* During Fear periods, BUY trades generated higher profits than SELL trades.
+* During Extreme Greed periods, SELL trades significantly outperformed BUY trades.
+
+This suggests that traders who sell into highly optimistic markets may capture profits more effectively, while buying during fearful periods may provide better opportunities.
+
+
+
+### 6. Coin Performance Analysis
+
+To understand whether different cryptocurrencies behaved differently, I analyzed the profitability of major coins including BTC, ETH, SOL, and HYPE.
+
+Some interesting observations were:
+
+* SOL consistently showed strong profitability across multiple sentiment categories.
+* ETH performed exceptionally well during Fear and Extreme Fear periods.
+* ETH became unprofitable during Extreme Greed conditions.
+* HYPE was the most actively traded asset but did not generate the highest average profit per trade.
+
+These findings suggest that different assets respond differently to market sentiment.
+
+
+
+### 7. Trade Size and Risk Behavior
+
+Finally, I analyzed the average trade size (Size USD) across different sentiment categories.
+
+Surprisingly, Fear periods had the largest average trade size.
+
+Initially, I expected traders to take larger positions during Greed or Extreme Greed. However, the data showed the opposite.
+
+This may indicate that traders deploy larger amounts of capital during fearful periods because they see them as buying opportunities.
+
+
+## Conclusion
+
+Based on the analysis, market sentiment clearly influences trader behavior and performance.
+
+Some of the most important findings from this study are:
+
+* Fear periods generated the highest trading activity and total profit.
+* Extreme Greed delivered the highest average profit per trade and highest win rate.
+* BUY trades performed better during Fear, while SELL trades performed better during Extreme Greed.
+* SOL was one of the strongest-performing assets across multiple market conditions.
+* Traders tended to allocate larger amounts of capital during Fear periods.
+
+Overall, the results suggest that trader performance is strongly connected to market sentiment, and different market conditions create different opportunities for profitability and risk-taking.
